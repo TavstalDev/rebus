@@ -49,7 +49,6 @@ import com.github.TavstalDev.yggraLib.shadow.yggraTitle.api.ITitle;
 import net.citizensnpcs.api.CitizensAPI;
 import net.citizensnpcs.api.trait.TraitInfo;
 import org.bukkit.Bukkit;
-import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.PluginManager;
 
 import java.time.LocalDateTime;
@@ -94,6 +93,12 @@ public final class Rebus extends YggraPlugin<RebusConfig> {
         _config = new RebusConfig(this);
         _config.load();
 
+        if (!pluginManager.isPluginEnabled("NBTAPI")) {
+            _logger.error("NBTAPI is not installed, unloading...");
+            pluginManager.disablePlugin(this);
+            return false;
+        }
+
         if (!pluginManager.isPluginEnabled("ProtocolLib")) {
             _logger.error("ProtocolLib is not installed, unloading...");
             pluginManager.disablePlugin(this);
@@ -116,9 +121,6 @@ public final class Rebus extends YggraPlugin<RebusConfig> {
             pluginManager.disablePlugin(this);
             return;
         }
-
-        _config = new RebusConfig(this);
-        _config.load(); // Ensure configuration is loaded before usage
 
         ITranslationService translator = getService(ITranslationService.class);
         if (translator == null) {
@@ -257,14 +259,8 @@ public final class Rebus extends YggraPlugin<RebusConfig> {
         // Register commands
         _logger.debug("Registering commands...");
         try {
-            PluginCommand command = getCommand("rebus");
-            if (command != null) {
-                command.setExecutor(new CommandRebus(this));
-            }
-            command = getCommand("rebusadmin");
-            if (command != null) {
-                command.setExecutor(new CommandRebusAdmin(this));
-            }
+            new CommandRebus(this);
+            new CommandRebusAdmin(this);
         }
         catch (Exception ex) {
             _logger.error("Failed to register commands.", ex);
@@ -273,7 +269,7 @@ public final class Rebus extends YggraPlugin<RebusConfig> {
         assert scheduler != null;
         autoCleanTask = scheduler.runRepeatingAsync(getCleanTask(), 60L, _config.storage.getAutoClean());
 
-        _logger.ok(String.format("%s has been successfully loaded.", getName()));
+        _logger.ok("Successfully loaded.");
 
         // Check for updates if enabled in configuration
         if (config().general.isCheckForUpdates()) {
