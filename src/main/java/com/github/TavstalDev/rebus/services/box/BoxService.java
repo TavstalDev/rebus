@@ -26,7 +26,6 @@ import com.github.TavstalDev.yggraLib.shadow.bspfsystems.yamlconfiguration.confi
 import com.github.TavstalDev.yggraLib.shadow.bspfsystems.yamlconfiguration.file.YamlConfiguration;
 import com.github.TavstalDev.yggraLib.shadow.yggraParticle.api.IParticle;
 import lombok.Getter;
-import lombok.extern.slf4j.Slf4j;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.Sound;
@@ -41,7 +40,6 @@ import org.jetbrains.annotations.Nullable;
 import java.io.File;
 import java.util.*;
 
-@Slf4j
 public class BoxService implements IBoxService {
     private final Rebus plugin;
     private final YggraLogger logger;
