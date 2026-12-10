@@ -95,6 +95,7 @@ public class MainGUI extends GuiBase {
             int slot = dynamicSlots.get(i);
 
             if (i >= chests.size()) {
+                menu.removeItem(slot);
                 continue;
             }
 
