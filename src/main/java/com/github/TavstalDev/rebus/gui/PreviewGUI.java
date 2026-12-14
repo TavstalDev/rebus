@@ -122,13 +122,14 @@ public class PreviewGUI extends GuiBase {
 
         for (int i = 0; i < dynamicSlots.size(); i++) {
             int slot = dynamicSlots.get(i);
+            int index = i + (currentPage - 1) * dynamicSlots.size();
 
-            if (i >= prizesSize) {
+            if (index >= prizesSize) {
                 baseGui.removeItem(slot);
                 continue;
             }
 
-            Prize prize = prizes.get(i);
+            Prize prize = prizes.get(index);
             PrizeData prizeData = prizeService.get(prize.getKey());
             if (prizeData == null) { // configuration error
                 logger.error("Failed to get prizeData for: " + prize.getKey());
