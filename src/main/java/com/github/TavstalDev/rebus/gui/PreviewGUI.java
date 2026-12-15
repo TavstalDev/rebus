@@ -159,7 +159,7 @@ public class PreviewGUI extends GuiBase {
 
             baseGui.setItem(slot, new GuiItem(item));
         }
-        baseGui.open(player);
+        baseGui.update();
     }
 
     /**

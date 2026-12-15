@@ -189,7 +189,7 @@ public class MainGUI extends GuiBase {
                 });
             }));
         }
-        menu.open(player);
+        menu.update();
     }
 
     /**
