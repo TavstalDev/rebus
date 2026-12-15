@@ -5,6 +5,19 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.2.3] - 2026-12-15
+
+### Changed
+
+- Updated yggraLib from `0.1.3` to `0.1.4`.
+- The release workflow can now be triggered manually.
+
+### Fixed
+
+- Fixed prize indexing in the preview GUI pagination.
+- Refresh GUIs in place instead of reopening them.
+- Only copy serializable NBT values when reading item NBT data.
+
 ## [1.2.2] - 2026-12-10
 
 ### Changed
@@ -87,6 +100,9 @@ Initial tagged release.
 - bStats metrics integration.
 - GitHub Actions release workflow.
 
+[1.2.2]: https://github.com/TavstalDev/rebus/compare/v1.2.1...v1.2.2
+[1.2.3]: https://github.com/TavstalDev/rebus/compare/v1.2.2...v1.2.3
+[1.2.2]: https://github.com/TavstalDev/rebus/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/TavstalDev/rebus/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/TavstalDev/rebus/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/TavstalDev/rebus/releases/tag/v1.1.1
