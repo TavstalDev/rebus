@@ -1,10 +1,12 @@
 # Rebus
 
-![Release (latest by date)](https://img.shields.io/github/v/release/TavstalDev/rebus?style=plastic-square)
-![Workflow Status](https://img.shields.io/github/actions/workflow/status/TavstalDev/rebus/release.yml?branch=stable&label=build&style=plastic-square)
-![License](https://img.shields.io/github/license/TavstalDev/rebus)
+![Workflow](https://img.shields.io/github/actions/workflow/status/TavstalDev/rebus/release.yml?branch=stable&label=build&style=plastic-square)
+![CodeFactor](https://www.codefactor.io/repository/github/TavstalDev/rebus/badge)
+![Release](https://img.shields.io/github/v/release/TavstalDev/rebus?style=plastic-square)
 ![Downloads](https://img.shields.io/github/downloads/TavstalDev/rebus/total?style=plastic-square)
 ![Issues](https://img.shields.io/github/issues/TavstalDev/rebus?style=plastic-square)
+![Code Size](https://img.shields.io/github/languages/code-size/TavstalDev/rebus)
+![License](https://img.shields.io/github/license/TavstalDev/rebus)
 
 ## Description
 The remastered version of MesterMC's Rébusz plugin. 
